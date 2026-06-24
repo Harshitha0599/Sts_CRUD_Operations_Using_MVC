@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Employee Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    
+    padding:20px;
+}
+
+.card{
+    width:800px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#3498db;
+    color:white;
+    padding:14px;
+    font-size:16px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background:#f8f9fa;
+}
+
+tr:hover{
+    background:#eaf4ff;
+    transition:0.3s;
+}
+
+.no-data{
+    color:#e74c3c;
+    font-weight:bold;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:white;
+    background:#3498db;
+    padding:10px 20px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+a:hover{
+    background:#2980b9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Employee Details</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:if="${#lists.isEmpty(Employee)}">
+                <td colspan="3" class="no-data">
+                    No employees found. Add one first!
+                </td>
+            </tr>
+
+            <tr th:each="emp : ${Employee}">
+                <td th:text="${emp.eid}"></td>
+                <td th:text="${emp.Name}"></td>
+                <td th:text="${emp.sal}"></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <a href="/"> Back to Home</a>
+
+</div>
+
+</body>
+</html>

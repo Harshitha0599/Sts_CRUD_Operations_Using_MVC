@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Update Employee</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+   
+}
+
+.card{
+    background:white;
+    padding:35px;
+    width:400px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    color:#f39c12;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#f39c12;
+    box-shadow:0 0 8px rgba(243,156,18,0.3);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#f39c12;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e67e22;
+    transform:translateY(-2px);
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    text-decoration:none;
+    color:#3498db;
+    font-weight:600;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Update Employee</h2>
+
+    <form th:action="@{/employees/update}" method="post">
+
+        <label>Employee ID</label>
+        <input type="number" name="eid" placeholder="Enter Employee ID" required>
+
+        <label>Employee Name</label>
+        <input type="text" name="name" placeholder="Enter New Name" required>
+
+        <label>Employee Salary</label>
+        <input type="number" name="sal" placeholder="Enter New Salary" required>
+
+        <button type="submit">Update Employee</button>
+
+    </form>
+
+    <a href="/">← Back to Home</a>
+</div>
+
+</body>
+</html>

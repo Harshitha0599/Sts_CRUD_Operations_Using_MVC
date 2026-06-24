@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Delete Employee</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+       
+    }
+
+    .container{
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.2);
+        text-align:center;
+        width:350px;
+    }
+
+    h2{
+        color:#ee5253;
+        margin-bottom:20px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:8px;
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        border:1px solid #ccc;
+        border-radius:6px;
+        margin-bottom:20px;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        border:none;
+        background:#ee5253;
+        color:white;
+        font-size:16px;
+        border-radius:6px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#d63031;
+    }
+
+    a{
+        display:inline-block;
+        margin-top:15px;
+        text-decoration:none;
+        color:#0984e3;
+        font-weight:bold;
+    }
+
+    a:hover{
+        text-decoration:underline;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Delete Employee</h2>
+
+    <form th:action="@{/employees/delete}" method="post">
+        <label>Employee ID:</label>
+        <input type="text" name="eid" required />
+
+        <button type="submit">Delete</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

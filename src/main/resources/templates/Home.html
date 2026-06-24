@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Employee Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+   
+}
+
+.card{
+    background:white;
+    padding:40px;
+    width:450px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+p{
+    color:#7f8c8d;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    text-decoration:none;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.create{
+    background:#27ae60;
+}
+
+.read{
+    background:#3498db;
+}
+
+.update{
+    background:#f39c12;
+}
+
+.delete{
+    background:#e74c3c;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.footer{
+    margin-top:20px;
+    color:#95a5a6;
+    font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h1> Employee Management System</h1>
+    
+
+    <a href="/employees/create" class="btn create">
+         Create Employee
+    </a>
+
+    <a href="/employees/get" class="btn read">
+         View Employees
+    </a>
+
+    <a href="/employees/update" class="btn update">
+        Update Employee
+    </a>
+
+    <a href="/employees/delete" class="btn delete">
+         Delete Employee
+    </a>
+
+    
+</div>
+
+</body>
+</html>
